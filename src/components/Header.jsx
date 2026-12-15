@@ -10,17 +10,6 @@ export default function Header() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const scrollTo = useScrollTo()
-  const [scrolled, setScrolled] = useState(false)
-  // transparente sobre a foto da hero
-  const over = pathname === '/' && !scrolled && !open
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     if (!open) return
@@ -45,7 +34,7 @@ export default function Header() {
   ))
 
   return (
-    <header className={`header ${over ? 'header--over' : ''}`}>
+    <header className="header">
       <Link to="/" className="header__brand" aria-label="Michelle Padilha Arquitetura, início" onClick={() => scrollTo(null)}>
         <Logo />
       </Link>
